@@ -1,0 +1,11 @@
+samples: bulk/samples.example.tsv
+output: results/bulk_reads
+# STAR index built from the matching GRCh38.p14 primary assembly and GENCODE v47 GTF.
+star_index: references/star_GRCh38_GENCODE47
+gtf: references/gencode.v47.primary_assembly.annotation.gtf
+transcripts_bed12: references/gencode.v47.transcripts.bed
+# Required study/library settings. Enter 0 (unstranded), 1 (forward), or 2 (reverse).
+featurecounts_strand: null
+# Enter "fragments" or "reads" from the featureCounts command or processing manifest.
+count_unit: null
+threads_per_job: 4

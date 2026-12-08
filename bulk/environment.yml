@@ -1,0 +1,19 @@
+name: vo-bulk
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - snakemake-minimal>=8,<10
+  - fastp
+  - fastqc
+  - star=2.7.11b
+  - samtools
+  - subread>=2.0.2,<3
+  - rseqc
+  - preseq
+  - multiqc
+  - r-base
+  - r-ggplot2
+  - bioconductor-deseq2
+  - bioconductor-fgsea

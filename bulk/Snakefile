@@ -1,0 +1,150 @@
+"""Coordinate paired-end bulk RNA sequencing from FASTQ through gene counts."""
+from pathlib import Path
+import sys
+
+MODULE = Path(workflow.basedir)
+sys.path.insert(0, str(MODULE))
+from merge_counts import read_manifest
+
+MANIFEST = config["samples"]
+SAMPLES = {r["sample"]: r for r in read_manifest(MANIFEST, require_fastqs=True)}
+OUT = str(Path(config["output"]))
+INDEX = Path(config["star_index"])
+STRAND = config["featurecounts_strand"]
+UNIT = config["count_unit"]
+if type(STRAND) is not int or STRAND not in (0, 1, 2) or UNIT not in ("fragments", "reads"):
+    raise ValueError("Set featurecounts_strand (0, 1 or 2) and count_unit (fragments or reads) from your records")
+THREADS = int(config.get("threads_per_job", 4))
+if THREADS < 1:
+    raise ValueError("threads_per_job must be positive")
+
+
+rule all:
+    input:
+        OUT + "/gene_counts.tsv",
+        OUT + "/qc/multiqc_report.html"
+
+
+rule trim:
+    input:
+        r1=lambda w: SAMPLES[w.sample]["r1"],
+        r2=lambda w: SAMPLES[w.sample]["r2"]
+    output:
+        r1=temp(OUT + "/trimmed/{sample}_R1.fastq.gz"),
+        r2=temp(OUT + "/trimmed/{sample}_R2.fastq.gz"),
+        json=OUT + "/qc/fastp/{sample}.json",
+        html=OUT + "/qc/fastp/{sample}.html"
+    threads: THREADS
+    shell:
+        "fastp -i {input.r1:q} -I {input.r2:q} -o {output.r1:q} -O {output.r2:q} "
+        "--thread {threads} --json {output.json:q} --html {output.html:q}"
+
+
+rule fastqc:
+    input:
+        reads=OUT + "/trimmed/{sample}_{mate}.fastq.gz"
+    output:
+        zip=OUT + "/qc/fastqc/{sample}_{mate}_fastqc.zip",
+        html=OUT + "/qc/fastqc/{sample}_{mate}_fastqc.html"
+    params:
+        folder=OUT + "/qc/fastqc"
+    wildcard_constraints:
+        mate="R[12]"
+    shell:
+        "fastqc --outdir {params.folder:q} {input.reads:q}"
+
+
+rule align:
+    input:
+        r1=OUT + "/trimmed/{sample}_R1.fastq.gz",
+        r2=OUT + "/trimmed/{sample}_R2.fastq.gz",
+        index=[str(INDEX / name) for name in ("Genome", "SA", "SAindex", "genomeParameters.txt")]
+    output:
+        bam=temp(OUT + "/star/{sample}.Aligned.out.bam"),
+        log=OUT + "/star/{sample}.Log.final.out"
+    params:
+        index=str(INDEX),
+        prefix=lambda w: f"{OUT}/star/{w.sample}."
+    threads: THREADS
+    shell:
+        "STAR --genomeDir {params.index:q} --runThreadN {threads} --readFilesIn {input.r1:q} {input.r2:q} "
+        "--readFilesCommand gzip -cd --outSAMtype BAM Unsorted --outFileNamePrefix {params.prefix:q}"
+
+
+rule sort_bam:
+    input:
+        OUT + "/star/{sample}.Aligned.out.bam"
+    output:
+        bam=OUT + "/bam/{sample}.bam",
+        bai=OUT + "/bam/{sample}.bam.bai"
+    threads: THREADS
+    params:
+        extra=lambda wildcards, threads: max(0, threads - 1)
+    shell:
+        "samtools sort -@ {params.extra} -o {output.bam:q} {input:q} && "
+        "samtools index {output.bam:q} {output.bai:q}"
+
+
+rule bam_qc:
+    input:
+        bam=OUT + "/bam/{sample}.bam",
+        bai=OUT + "/bam/{sample}.bam.bai",
+        bed=config["transcripts_bed12"]
+    output:
+        strand=OUT + "/qc/rseqc/{sample}.infer_experiment.txt",
+        coverage=OUT + "/qc/rseqc/{sample}.read_distribution.txt",
+        gene_body=OUT + "/qc/rseqc/{sample}.geneBodyCoverage.txt",
+        complexity=OUT + "/qc/preseq/{sample}.lc_extrap.txt"
+    params:
+        prefix=OUT + "/qc/rseqc/{sample}"
+    shell:
+        "infer_experiment.py -i {input.bam:q} -r {input.bed:q} > {output.strand:q} && "
+        "read_distribution.py -i {input.bam:q} -r {input.bed:q} > {output.coverage:q} && "
+        "geneBody_coverage.py -i {input.bam:q} -r {input.bed:q} -o {params.prefix:q} && "
+        "preseq lc_extrap -B -o {output.complexity:q} {input.bam:q}"
+
+
+rule count:
+    input:
+        bam=OUT + "/bam/{sample}.bam",
+        gtf=config["gtf"]
+    output:
+        counts=OUT + "/featurecounts/{sample}.tsv",
+        summary=OUT + "/featurecounts/{sample}.tsv.summary"
+    params:
+        pairs="--countReadPairs" if UNIT == "fragments" else ""
+    threads: THREADS
+    shell:
+        "featureCounts -T {threads} -p {params.pairs} -s {STRAND} -t exon -g gene_id "
+        "--extraAttributes gene_name -a {input.gtf:q} -o {output.counts:q} {input.bam:q}"
+
+
+rule combine:
+    input:
+        tables=expand(OUT + "/featurecounts/{sample}.tsv", sample=SAMPLES),
+        manifest=MANIFEST,
+        script=str(MODULE / "merge_counts.py")
+    output:
+        OUT + "/gene_counts.tsv"
+    params:
+        folder=OUT + "/featurecounts"
+    shell:
+        "python {input.script:q} {input.manifest:q} {params.folder:q} {output:q}"
+
+
+rule qc_report:
+    input:
+        fastp=expand(OUT + "/qc/fastp/{sample}.json", sample=SAMPLES),
+        fastqc=expand(OUT + "/qc/fastqc/{sample}_{mate}_fastqc.zip", sample=SAMPLES, mate=["R1", "R2"]),
+        star=expand(OUT + "/star/{sample}.Log.final.out", sample=SAMPLES),
+        strand=expand(OUT + "/qc/rseqc/{sample}.infer_experiment.txt", sample=SAMPLES),
+        coverage=expand(OUT + "/qc/rseqc/{sample}.read_distribution.txt", sample=SAMPLES),
+        gene_body=expand(OUT + "/qc/rseqc/{sample}.geneBodyCoverage.txt", sample=SAMPLES),
+        complexity=expand(OUT + "/qc/preseq/{sample}.lc_extrap.txt", sample=SAMPLES),
+        counts=expand(OUT + "/featurecounts/{sample}.tsv.summary", sample=SAMPLES)
+    output:
+        OUT + "/qc/multiqc_report.html"
+    params:
+        folder=OUT + "/qc"
+    shell:
+        "multiqc --force --fullnames --outdir {params.folder:q} --filename multiqc_report.html {input:q}"

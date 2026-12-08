@@ -1,0 +1,7 @@
+sample	stage	genotype	batch	r1	r2
+wt_1	D5	WT	1	reads/wt_1_R1.fastq.gz	reads/wt_1_R2.fastq.gz
+wt_2	D5	WT	2	reads/wt_2_R1.fastq.gz	reads/wt_2_R2.fastq.gz
+wt_3	D5	WT	3	reads/wt_3_R1.fastq.gz	reads/wt_3_R2.fastq.gz
+pik_1	D5	PIK	1	reads/pik_1_R1.fastq.gz	reads/pik_1_R2.fastq.gz
+pik_2	D5	PIK	2	reads/pik_2_R1.fastq.gz	reads/pik_2_R2.fastq.gz
+pik_3	D5	PIK	3	reads/pik_3_R1.fastq.gz	reads/pik_3_R2.fastq.gz
