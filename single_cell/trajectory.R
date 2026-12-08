@@ -1,0 +1,30 @@
+# Explicit analyst inputs prevent an unverified root or reduction being used as the study setting.
+script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1L])
+source(file.path(dirname(normalizePath(script)), "common.R"))
+suppressPackageStartupMessages(library(slingshot))
+args <- commandArgs(TRUE)
+if (length(args) != 6L) stop("Usage: trajectory.R ec_annotated.rds states.tsv reduction n_dimensions root_state out_dir")
+obj <- readRDS(args[1])
+if (!"state" %in% names(obj[[]])) stop("Expected state labels in metadata.")
+states <- read_tsv(args[2], "state")
+if (anyDuplicated(states$state) || nrow(states) != 6L) stop("Supply six distinct EC labels.")
+if (!all(states$state %in% obj$state) || !args[5] %in% states$state) stop("Check the selected states and root label.")
+cells <- colnames(obj)[obj$state %in% states$state]
+coords <- Embeddings(obj, reduction = args[3])
+nd <- as.integer(args[4])
+if (is.na(nd) || nd < 2 || nd > ncol(coords)) stop("Invalid embedding dimension count.")
+coords <- coords[cells, seq_len(nd), drop = FALSE]
+labels <- as.character(obj[[]][cells, "state"])
+# Matrix interface avoids altering or refitting the supplied reduction.
+lineage <- slingshot(coords, clusterLabels = labels, start.clus = args[5])
+out <- out_dir(args[6])
+to_table <- function(mat) data.frame(cell_id = rownames(mat), mat, check.names = FALSE)
+write_tsv(to_table(slingPseudotime(lineage)), file.path(out, "pseudotime.tsv"))
+write_tsv(to_table(slingCurveWeights(lineage)), file.path(out, "lineage_weights.tsv"))
+branch <- slingLineages(lineage)
+branch_table <- do.call(rbind, lapply(seq_along(branch), function(i) {
+  data.frame(lineage = names(branch)[i], order = seq_along(branch[[i]]), state = branch[[i]])
+}))
+write_tsv(branch_table, file.path(out, "lineages.tsv"))
+saveRDS(lineage, file.path(out, "trajectory.rds"))
+record_versions(out)
