@@ -1,0 +1,89 @@
+image,organoid_id,run,genotype,treatment,dose_uM,disposition,reason
+b1_pik_01_8bit_norm01.tif,b1_pik_01,B1,H1047R,vehicle,0,include,
+b1_pik_02_8bit_norm01.tif,b1_pik_02,B1,H1047R,vehicle,0,include,
+b1_pik_03_8bit_norm01.tif,b1_pik_03,B1,H1047R,vehicle,0,include,
+b1_pik_04_8bit_norm01.tif,b1_pik_04,B1,H1047R,vehicle,0,marked_exclusion,Marked in archived exclusion ledger; rationale unrecorded
+b1_pik_05_8bit_norm01.tif,b1_pik_05,B1,H1047R,vehicle,0,include,
+b1_pik_06_8bit_norm01.tif,b1_pik_06,B1,H1047R,vehicle,0,include,
+b1_pik_07_8bit_norm01.tif,b1_pik_07,B1,H1047R,vehicle,0,marked_exclusion,Marked in archived exclusion ledger; rationale unrecorded
+b1_pik_08_8bit_norm01.tif,b1_pik_08,B1,H1047R,vehicle,0,marked_exclusion,Marked in archived exclusion ledger; rationale unrecorded
+b1_wt_01_8bit_norm01.tif,b1_wt_01,B1,WT,vehicle,0,include,
+b1_wt_02_8bit_norm01.tif,b1_wt_02,B1,WT,vehicle,0,include,
+b1_wt_03_8bit_norm01.tif,b1_wt_03,B1,WT,vehicle,0,include,
+b1_wt_04_8bit_norm01.tif,b1_wt_04,B1,WT,vehicle,0,include,
+b1_wt_05_8bit_norm01.tif,b1_wt_05,B1,WT,vehicle,0,include,
+b1_wt_06_8bit_norm01.tif,b1_wt_06,B1,WT,vehicle,0,include,
+b1_wt_07_8bit_norm01.tif,b1_wt_07,B1,WT,vehicle,0,include,
+b2_pik_01_8bit_norm01.tif,b2_pik_01,B2,H1047R,vehicle,0,include,
+b2_pik_02_8bit_norm01.tif,b2_pik_02,B2,H1047R,vehicle,0,include,
+b2_pik_03_8bit_norm01.tif,b2_pik_03,B2,H1047R,vehicle,0,include,
+b2_pik_Ap_10uM_01_8bit_norm01.tif,b2_pik_Ap_10uM_01,B2,H1047R,alpelisib,10,include,
+b2_pik_Ap_10uM_02_8bit_norm01.tif,b2_pik_Ap_10uM_02,B2,H1047R,alpelisib,10,include,
+b2_pik_Ap_10uM_03_8bit_norm01.tif,b2_pik_Ap_10uM_03,B2,H1047R,alpelisib,10,include,
+b2_pik_Ap_1uM_01_8bit_norm01.tif,b2_pik_Ap_1uM_01,B2,H1047R,alpelisib,1,include,
+b2_pik_Ap_1uM_02_8bit_norm01.tif,b2_pik_Ap_1uM_02,B2,H1047R,alpelisib,1,include,
+b2_pik_Ap_1uM_03_8bit_norm01.tif,b2_pik_Ap_1uM_03,B2,H1047R,alpelisib,1,include,
+b2_pik_Ap_3uM_01_8bit_norm01.tif,b2_pik_Ap_3uM_01,B2,H1047R,alpelisib,3,include,
+b2_pik_Ap_3uM_02_8bit_norm01.tif,b2_pik_Ap_3uM_02,B2,H1047R,alpelisib,3,include,
+b2_pik_Ap_3uM_03_8bit_norm01.tif,b2_pik_Ap_3uM_03,B2,H1047R,alpelisib,3,include,
+b2_pik_Capi_1uM_01_8bit_norm01.tif,b2_pik_Capi_1uM_01,B2,H1047R,capivasertib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Capi_1uM_02_8bit_norm01.tif,b2_pik_Capi_1uM_02,B2,H1047R,capivasertib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Capi_1uM_03_8bit_norm01.tif,b2_pik_Capi_1uM_03,B2,H1047R,capivasertib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Capi_3uM_01_8bit_norm01.tif,b2_pik_Capi_3uM_01,B2,H1047R,capivasertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Capi_3uM_02_8bit_norm01.tif,b2_pik_Capi_3uM_02,B2,H1047R,capivasertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Capi_3uM_03_8bit_norm01.tif,b2_pik_Capi_3uM_03,B2,H1047R,capivasertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Dact_1uM_01_8bit_norm01.tif,b2_pik_Dact_1uM_01,B2,H1047R,dactolisib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Dact_1uM_02_8bit_norm01.tif,b2_pik_Dact_1uM_02,B2,H1047R,dactolisib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Dact_3uM_01_8bit_norm01.tif,b2_pik_Dact_3uM_01,B2,H1047R,dactolisib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Dact_3uM_02_8bit_norm01.tif,b2_pik_Dact_3uM_02,B2,H1047R,dactolisib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Dact_3uM_03_8bit_norm01.tif,b2_pik_Dact_3uM_03,B2,H1047R,dactolisib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Fruq_1uM_01_8bit_norm01.tif,b2_pik_Fruq_1uM_01,B2,H1047R,fruquintinib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Fruq_1uM_02_8bit_norm01.tif,b2_pik_Fruq_1uM_02,B2,H1047R,fruquintinib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Fruq_1uM_03_8bit_norm01.tif,b2_pik_Fruq_1uM_03,B2,H1047R,fruquintinib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Fruq_3uM_01_8bit_norm01.tif,b2_pik_Fruq_3uM_01,B2,H1047R,fruquintinib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Fruq_3uM_02_8bit_norm01.tif,b2_pik_Fruq_3uM_02,B2,H1047R,fruquintinib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Fruq_3uM_03_8bit_norm01.tif,b2_pik_Fruq_3uM_03,B2,H1047R,fruquintinib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Miran_1uM_01_8bit_norm01.tif,b2_pik_Miran_1uM_01,B2,H1047R,miransertib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Miran_1uM_02_8bit_norm01.tif,b2_pik_Miran_1uM_02,B2,H1047R,miransertib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Miran_1uM_03_8bit_norm01.tif,b2_pik_Miran_1uM_03,B2,H1047R,miransertib,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Miran_3uM_01_8bit_norm01.tif,b2_pik_Miran_3uM_01,B2,H1047R,miransertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Miran_3uM_02_8bit_norm01.tif,b2_pik_Miran_3uM_02,B2,H1047R,miransertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_0.01uM_01_8bit_norm01.tif,b2_pik_Rapa_0.01uM_01,B2,H1047R,rapamycin,0.01,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_0.01uM_02_8bit_norm01.tif,b2_pik_Rapa_0.01uM_02,B2,H1047R,rapamycin,0.01,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_0.01uM_03_8bit_norm01.tif,b2_pik_Rapa_0.01uM_03,B2,H1047R,rapamycin,0.01,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_0.1uM_01_8bit_norm01.tif,b2_pik_Rapa_0.1uM_01,B2,H1047R,rapamycin,0.1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_0.1uM_02_8bit_norm01.tif,b2_pik_Rapa_0.1uM_02,B2,H1047R,rapamycin,0.1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_0.1uM_03_8bit_norm01.tif,b2_pik_Rapa_0.1uM_03,B2,H1047R,rapamycin,0.1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_1uM_01_8bit_norm01.tif,b2_pik_Rapa_1uM_01,B2,H1047R,rapamycin,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_1uM_02_8bit_norm01.tif,b2_pik_Rapa_1uM_02,B2,H1047R,rapamycin,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Rapa_1uM_03_8bit_norm01.tif,b2_pik_Rapa_1uM_03,B2,H1047R,rapamycin,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_pik_Zov_10uM_01_8bit_norm01.tif,b2_pik_Zov_10uM_01,B2,H1047R,zovegalisib,10,include,
+b2_pik_Zov_10uM_02_8bit_norm01.tif,b2_pik_Zov_10uM_02,B2,H1047R,zovegalisib,10,include,
+b2_pik_Zov_10uM_03_8bit_norm01.tif,b2_pik_Zov_10uM_03,B2,H1047R,zovegalisib,10,include,
+b2_pik_Zov_1uM_01_8bit_norm01.tif,b2_pik_Zov_1uM_01,B2,H1047R,zovegalisib,1,include,
+b2_pik_Zov_1uM_02_8bit_norm01.tif,b2_pik_Zov_1uM_02,B2,H1047R,zovegalisib,1,include,
+b2_pik_Zov_3uM_01_8bit_norm01.tif,b2_pik_Zov_3uM_01,B2,H1047R,zovegalisib,3,include,
+b2_pik_Zov_3uM_02_8bit_norm01.tif,b2_pik_Zov_3uM_02,B2,H1047R,zovegalisib,3,include,
+b2_wt_01_8bit_norm01.tif,b2_wt_01,B2,WT,vehicle,0,include,
+b2_wt_02_8bit_norm01.tif,b2_wt_02,B2,WT,vehicle,0,include,
+b2_wt_03_8bit_norm01.tif,b2_wt_03,B2,WT,vehicle,0,include,
+b2_wt_Ap_10uM_01_8bit_norm01.tif,b2_wt_Ap_10uM_01,B2,WT,alpelisib,10,include,
+b2_wt_Ap_10uM_02_8bit_norm01.tif,b2_wt_Ap_10uM_02,B2,WT,alpelisib,10,include,
+b2_wt_Capi_3uM_01_8bit_norm01.tif,b2_wt_Capi_3uM_01,B2,WT,capivasertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Capi_3uM_02_8bit_norm01.tif,b2_wt_Capi_3uM_02,B2,WT,capivasertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Dact_3uM_01_8bit_norm01.tif,b2_wt_Dact_3uM_01,B2,WT,dactolisib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Dact_3uM_02_8bit_norm01.tif,b2_wt_Dact_3uM_02,B2,WT,dactolisib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Fruq_3uM_01_8bit_norm01.tif,b2_wt_Fruq_3uM_01,B2,WT,fruquintinib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Fruq_3uM_02_8bit_norm01.tif,b2_wt_Fruq_3uM_02,B2,WT,fruquintinib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Miran_3uM_01_8bit_norm01.tif,b2_wt_Miran_3uM_01,B2,WT,miransertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Miran_3uM_02_8bit_norm01.tif,b2_wt_Miran_3uM_02,B2,WT,miransertib,3,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Rapa_1uM_01_8bit_norm01.tif,b2_wt_Rapa_1uM_01,B2,WT,rapamycin,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Rapa_1uM_02_8bit_norm01.tif,b2_wt_Rapa_1uM_02,B2,WT,rapamycin,1,out_of_scope,Compound not displayed in Fig. 6C
+b2_wt_Zov_10uM_01_8bit_norm01.tif,b2_wt_Zov_10uM_01,B2,WT,zovegalisib,10,include,
+b2_wt_Zov_10uM_02_8bit_norm01.tif,b2_wt_Zov_10uM_02,B2,WT,zovegalisib,10,include,
+b3_pik_01_8bit_norm01.tif,b3_pik_01,B3,H1047R,vehicle,0,include,
+b3_pik_02_8bit_norm01.tif,b3_pik_02,B3,H1047R,vehicle,0,include,
+b3_pik_03_8bit_norm01.tif,b3_pik_03,B3,H1047R,vehicle,0,include,
+b3_pik_04_8bit_norm01.tif,b3_pik_04,B3,H1047R,vehicle,0,include,
+b3_wt_01_8bit_norm01.tif,b3_wt_01,B3,WT,vehicle,0,marked_exclusion,Marked in archived exclusion ledger; rationale unrecorded
+b3_wt_02_8bit_norm01.tif,b3_wt_02,B3,WT,vehicle,0,marked_exclusion,Marked in archived exclusion ledger; rationale unrecorded
