@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.Rhistory
+.RData
+.Rproj.user/
+.snakemake/
+.DS_Store
+/data/
+/results/
+/outputs/
